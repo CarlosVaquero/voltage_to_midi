@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img" aria-label="The BeagleBone connects to a Mac over mini-USB for power and SSH, to a router over Ethernet for internet, to a USB audio interface on the USB-A host port, and to the pedal on the P9 header.">
+<style>
+  .bg { fill: #ffffff; }
+  .t { fill: #14202a; font: 12px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .tm { fill: #5b6b78; font: 11px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .b { font-weight: 600; }
+  .w { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .signal { stroke: #0b6fb8; }
+  .box { fill: #ffffff; stroke: #5b6b78; stroke-width: 1.2; }
+  .hub { fill: #ffffff; stroke: #14202a; stroke-width: 2; }
+  .link { fill: none; stroke: #5b6b78; stroke-width: 1.6; }
+  @media (prefers-color-scheme: dark) {
+    .bg, .box, .hub { fill: #16202a; }
+    .t { fill: #e3eaef; } .tm { fill: #93a3b0; }
+    .signal { stroke: #55b4ff; }
+    .box, .link { stroke: #93a3b0; } .hub { stroke: #e3eaef; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="860" height="300"/>
+        <rect x="330" y="105" width="200" height="90" rx="8" class="hub"/>
+        <text x="430" y="146" class="t b" text-anchor="middle" style="font-size:14px">BeagleBone Black</text>
+        <text x="430" y="166" class="tm" text-anchor="middle">pedal2midi · Pd · SuperCollider</text>
+
+        <rect x="30" y="35" width="170" height="56" rx="6" class="box"/>
+        <text x="115" y="60" class="t b" text-anchor="middle">Mac</text>
+        <text x="115" y="77" class="tm" text-anchor="middle">ssh debian@192.168.6.2</text>
+        <path d="M200 63 H265 V130 H330" class="link"/>
+        <text x="210" y="55" class="t mono">mini-USB</text>
+        <text x="272" y="100" class="tm">power + SSH</text>
+
+        <rect x="30" y="210" width="170" height="56" rx="6" class="box"/>
+        <text x="115" y="235" class="t b" text-anchor="middle">Router</text>
+        <text x="115" y="252" class="tm" text-anchor="middle">internet for apt install</text>
+        <path d="M200 238 H265 V170 H330" class="link"/>
+        <text x="210" y="256" class="t mono">Ethernet</text>
+
+        <rect x="660" y="35" width="170" height="56" rx="6" class="box"/>
+        <text x="745" y="60" class="t b" text-anchor="middle">USB audio interface</text>
+        <text x="745" y="77" class="tm" text-anchor="middle">sound out for Pd / SC</text>
+        <path d="M530 130 H595 V63 H660" class="link"/>
+        <text x="604" y="55" class="t mono">USB-A</text>
+
+        <rect x="660" y="210" width="170" height="56" rx="6" class="box"/>
+        <text x="745" y="235" class="t b" text-anchor="middle">EX-P pedal</text>
+        <text x="745" y="252" class="tm" text-anchor="middle">P9 pins 32 · 34 · 39</text>
+        <path d="M530 170 H595 V238 H660" class="w signal"/>
+        <text x="604" y="230" class="t mono">P9</text>
+      </svg>

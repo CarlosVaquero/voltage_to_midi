@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="370" viewBox="0 0 860 370" role="img" aria-label="Wiring: pedal ring to P9_32 VDD_ADC 1.8 volts, sleeve to P9_34 GNDA_ADC, tip through a 1 kilohm resistor to P9_39 AIN0, with a 100 nanofarad capacitor from AIN0 to GNDA_ADC.">
+<style>
+  svg { color: #14202a; }
+  .bg { fill: #ffffff; }
+  .t { fill: #14202a; font: 12px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .tm { fill: #5b6b78; font: 11px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .b { font-weight: 600; }
+  .w { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .supply { stroke: #c62f2f; } .signal { stroke: #0b6fb8; } .gnd { stroke: #3d4a55; }
+  .fs { fill: #c62f2f; } .fsig { fill: #0b6fb8; } .fg { fill: #3d4a55; }
+  .box { fill: #ffffff; stroke: #5b6b78; stroke-width: 1.2; }
+  .boxd { fill: none; stroke: #5b6b78; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .part { fill: #ffffff; stroke: currentColor; stroke-width: 1.6; }
+  .pin { fill: #f4f6f7; stroke: #5b6b78; stroke-width: 1; }
+  .pinno { fill: #5b6b78; font: 10px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; }
+  .pinno.on { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    svg { color: #e3eaef; }
+    .bg, .box, .part { fill: #16202a; }
+    .t { fill: #e3eaef; } .tm, .pinno { fill: #93a3b0; }
+    .supply { stroke: #ff6b62; } .signal { stroke: #55b4ff; } .gnd { stroke: #b4c0ca; }
+    .fs { fill: #ff6b62; } .fsig { fill: #55b4ff; } .fg { fill: #b4c0ca; }
+    .box, .boxd, .pin { stroke: #93a3b0; } .pin { fill: #0e1419; } .pinno.on { fill: #0e1419; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="860" height="370"/>
+        <defs>
+          <marker id="wip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" class="fsig"/>
+          </marker>
+        </defs>
+
+        <!-- pedal enclosure -->
+        <rect x="20" y="10" width="230" height="345" rx="8" class="boxd"/>
+        <text x="36" y="176" class="t b">EX-P</text>
+        <text x="36" y="193" class="tm">10 kΩ pot</text>
+        <text x="36" y="208" class="tm">inside pedal</text>
+
+        <!-- pot -->
+        <path d="M150 30 V80" class="w supply"/>
+        <rect x="140" y="80" width="20" height="200" class="part"/>
+        <path d="M150 280 V330" class="w gnd"/>
+        <path d="M205 190 H164" class="w signal" marker-end="url(#wip)"/>
+        <text x="212" y="178" class="tm">wiper</text>
+
+        <!-- jack contacts -->
+        <path d="M150 30 H250" class="w supply"/>
+        <path d="M205 190 H250" class="w signal"/>
+        <path d="M150 330 H250" class="w gnd"/>
+        <circle cx="250" cy="30" r="5" class="fs"/>
+        <circle cx="250" cy="190" r="5" class="fsig"/>
+        <circle cx="250" cy="330" r="5" class="fg"/>
+
+        <!-- ring: over the top into pin 32 -->
+        <path d="M250 30 H800 V70 H750" class="w supply"/>
+        <text x="270" y="22" class="t b">Ring</text>
+        <text x="306" y="22" class="tm">supply, 1.8 V</text>
+
+        <!-- sleeve: along the bottom into pin 34 -->
+        <path d="M250 330 H820 V100 H750" class="w gnd"/>
+        <text x="270" y="350" class="t b">Sleeve</text>
+        <text x="320" y="350" class="tm">ground</text>
+
+        <!-- tip: resistor, cap, into pin 39 -->
+        <path d="M250 190 H380" class="w signal"/>
+        <rect x="380" y="181" width="60" height="18" class="part"/>
+        <text x="410" y="172" class="t mono" text-anchor="middle">1 kΩ</text>
+        <path d="M440 190 H690" class="w signal"/>
+        <text x="270" y="182" class="t b">Tip</text>
+        <text x="270" y="212" class="tm">0 V (heel) … 1.8 V (toe)</text>
+
+        <circle cx="560" cy="190" r="4" class="fsig"/>
+        <path d="M560 190 V252" class="w signal"/>
+        <path d="M538 252 H582 M538 262 H582" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M560 262 V330" class="w gnd"/>
+        <circle cx="560" cy="330" r="4" class="fg"/>
+        <text x="592" y="262" class="t mono">100 nF</text>
+        <text x="592" y="278" class="tm">noise filter</text>
+
+        <text x="604" y="182" class="t mono b">AIN0</text>
+
+        <!-- P9 header, pins 31-46 -->
+        <text x="720" y="320" class="tm" text-anchor="middle">P9, pins 31–46</text>
+        <rect x="682" y="52" width="76" height="246" rx="4" class="box"/>
+        <g>
+          <rect x="692" y="61" width="18" height="18" class="pin"/><text x="701" y="74" class="pinno">31</text>
+          <rect x="730" y="61" width="18" height="18" class="fs"/><text x="739" y="74" class="pinno on">32</text>
+          <rect x="692" y="91" width="18" height="18" class="pin"/><text x="701" y="104" class="pinno">33</text>
+          <rect x="730" y="91" width="18" height="18" class="fg"/><text x="739" y="104" class="pinno on">34</text>
+          <rect x="692" y="121" width="18" height="18" class="pin"/><text x="701" y="134" class="pinno">35</text>
+          <rect x="730" y="121" width="18" height="18" class="pin"/><text x="739" y="134" class="pinno">36</text>
+          <rect x="692" y="151" width="18" height="18" class="pin"/><text x="701" y="164" class="pinno">37</text>
+          <rect x="730" y="151" width="18" height="18" class="pin"/><text x="739" y="164" class="pinno">38</text>
+          <rect x="692" y="181" width="18" height="18" class="fsig"/><text x="701" y="194" class="pinno on">39</text>
+          <rect x="730" y="181" width="18" height="18" class="pin"/><text x="739" y="194" class="pinno">40</text>
+          <rect x="692" y="211" width="18" height="18" class="pin"/><text x="701" y="224" class="pinno">41</text>
+          <rect x="730" y="211" width="18" height="18" class="pin"/><text x="739" y="224" class="pinno">42</text>
+          <rect x="692" y="241" width="18" height="18" class="pin"/><text x="701" y="254" class="pinno">43</text>
+          <rect x="730" y="241" width="18" height="18" class="pin"/><text x="739" y="254" class="pinno">44</text>
+          <rect x="692" y="271" width="18" height="18" class="pin"/><text x="701" y="284" class="pinno">45</text>
+          <rect x="730" y="271" width="18" height="18" class="pin"/><text x="739" y="284" class="pinno">46</text>
+        </g>
+      </svg>

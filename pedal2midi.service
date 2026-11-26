@@ -1,0 +1,16 @@
+# Install:  sudo cp pedal2midi.service /etc/systemd/system/ && sudo systemctl enable --now pedal2midi
+# Change User= to "pi" (or your user) on a Raspberry Pi, and edit the flags to taste.
+[Unit]
+Description=Expression pedal to MIDI
+After=sound.target
+
+[Service]
+User=debian
+SupplementaryGroups=audio
+ExecStart=/usr/bin/python3 /opt/pedal2midi/pedal2midi.py --channel 0 --cc 11 --osc 127.0.0.1:57120
+Restart=on-failure
+RestartSec=2
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
