@@ -174,6 +174,11 @@ from a Bela analog input, at audio rate and with lower latency than MIDI. pedal2
 own ADC through Linux IIO. That ADC is separate from Bela's analog inputs, and Bela's docs don't say
 whether it stays usable under the Bela image. Run `pedal2midi.py --list` there to find out.
 
+![Bela connections: Mac on mini-USB for power and the Bela IDE, headphones or speakers on Bela's audio out, the pedal on Bela analog in 0, and an optional USB MIDI interface on USB-A](docs/connections-bela.svg)
+
+Sound comes from the cape's own audio out, so no USB audio interface is needed. The mini-USB link to your
+computer is enough to load projects. A USB MIDI interface is only needed to send the pedal's CC to external synths.
+
 ### Setup
 
 1. Flash the Bela image (download and instructions at [learn.bela.io](https://learn.bela.io)) to a microSD card,
