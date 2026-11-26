@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="370" viewBox="0 0 860 370" role="img" aria-label="Bela wiring: pedal ring to BeagleBone P9_3 (3.3 V), sleeve to P9_2 (GND), tip to Bela analog input 0.">
+<style>
+  svg { color: #14202a; }
+  .bg { fill: #ffffff; }
+  .t { fill: #14202a; font: 12px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .tm { fill: #5b6b78; font: 11px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .b { font-weight: 600; }
+  .w { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .supply { stroke: #c62f2f; } .signal { stroke: #0b6fb8; } .gnd { stroke: #3d4a55; }
+  .fs { fill: #c62f2f; } .fsig { fill: #0b6fb8; } .fg { fill: #3d4a55; }
+  .box { fill: #ffffff; stroke: #5b6b78; stroke-width: 1.2; }
+  .boxd { fill: none; stroke: #5b6b78; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .part { fill: #ffffff; stroke: currentColor; stroke-width: 1.6; }
+  .pin { fill: #f4f6f7; stroke: #5b6b78; stroke-width: 1; }
+  .pinno { fill: #5b6b78; font: 10px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; }
+  .pinno.on { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    svg { color: #e3eaef; }
+    .bg, .box, .part { fill: #16202a; }
+    .t { fill: #e3eaef; } .tm, .pinno { fill: #93a3b0; }
+    .supply { stroke: #ff6b62; } .signal { stroke: #55b4ff; } .gnd { stroke: #b4c0ca; }
+    .fs { fill: #ff6b62; } .fsig { fill: #55b4ff; } .fg { fill: #b4c0ca; }
+    .box, .boxd, .pin { stroke: #93a3b0; } .pin { fill: #0e1419; } .pinno.on { fill: #0e1419; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="860" height="370"/>
+<defs>
+  <marker id="wip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="fsig"/>
+  </marker>
+</defs>
+
+<!-- pedal -->
+<rect x="20" y="10" width="230" height="345" rx="8" class="boxd"/>
+<text x="36" y="176" class="t b">EX-P</text>
+<text x="36" y="193" class="tm">10 kΩ pot</text>
+<text x="36" y="208" class="tm">inside pedal</text>
+<path d="M150 30 V80" class="w supply"/>
+<rect x="140" y="80" width="20" height="200" class="part"/>
+<path d="M150 280 V330" class="w gnd"/>
+<path d="M205 205 H164" class="w signal" marker-end="url(#wip)"/>
+<text x="196" y="193" class="tm">wiper</text>
+<path d="M150 30 H250" class="w supply"/>
+<path d="M205 205 H250" class="w signal"/>
+<path d="M150 330 H250" class="w gnd"/>
+<circle cx="250" cy="30" r="5" class="fs"/>
+<circle cx="250" cy="205" r="5" class="fsig"/>
+<circle cx="250" cy="330" r="5" class="fg"/>
+
+<!-- ring to P9_3 (3.3 V) -->
+<path d="M250 30 H640 V96 H692" class="w supply"/>
+<text x="270" y="22" class="t b">Ring</text>
+<text x="306" y="22" class="tm">supply, 3.3 V</text>
+<text x="632" y="70" class="t mono" text-anchor="end">3.3 V</text>
+
+<!-- sleeve to P9_2 (GND) -->
+<path d="M250 330 H820 V66 H748" class="w gnd"/>
+<text x="270" y="350" class="t b">Sleeve</text>
+<text x="320" y="350" class="tm">ground</text>
+<text x="770" y="58" class="t mono">GND</text>
+
+<!-- tip to Bela analog in 0 -->
+<path d="M250 205 H610" class="w signal"/>
+<text x="270" y="197" class="t b">Tip</text>
+<text x="270" y="227" class="tm">0 V … 3.3 V (reads 0 … 0.81 in software)</text>
+
+<!-- BeagleBone P9, pins 1-4 -->
+<rect x="682" y="48" width="76" height="70" rx="4" class="box"/>
+<rect x="692" y="57" width="18" height="18" class="pin"/><text x="701" y="70" class="pinno">1</text>
+<rect x="730" y="57" width="18" height="18" class="fg"/><text x="739" y="70" class="pinno on">2</text>
+<rect x="692" y="87" width="18" height="18" class="fs"/><text x="701" y="100" class="pinno on">3</text>
+<rect x="730" y="87" width="18" height="18" class="pin"/><text x="739" y="100" class="pinno">4</text>
+<text x="720" y="134" class="tm" text-anchor="middle">BBB P9, pins 1–4</text>
+
+<!-- Bela analog inputs -->
+<rect x="600" y="160" width="195" height="145" rx="6" class="box"/>
+<text x="697" y="180" class="t b" text-anchor="middle">Bela analog inputs</text>
+<rect x="610" y="196" width="18" height="18" class="fsig"/><text x="638" y="209" class="t mono b">IN 0</text>
+<rect x="610" y="221" width="18" height="18" class="pin"/><text x="638" y="234" class="tm mono">IN 1</text>
+<rect x="610" y="246" width="18" height="18" class="pin"/><text x="638" y="259" class="tm mono">IN 2</text>
+<rect x="610" y="271" width="18" height="18" class="pin"/><text x="638" y="284" class="tm mono">IN 3 … 7</text>
+<text x="700" y="209" class="tm">[adc~ 3]</text>
+<text x="700" y="224" class="tm">AnalogIn.ar(0)</text>
+</svg>

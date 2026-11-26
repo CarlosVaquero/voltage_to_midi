@@ -160,6 +160,8 @@ whether it stays usable under the Bela image. Run `pedal2midi.py --list` there t
    SSH is `ssh root@bela.local`.
 3. Wire the pedal, with the board unplugged:
 
+![Bela wiring: Ring to BeagleBone P9_3 (3.3 V), Sleeve to P9_2 (GND), Tip to Bela analog in 0](docs/wiring-bela.svg)
+
 | TRS | Bela |
 |---|---|
 | Ring (supply) | 3.3 V: BeagleBone P9 pin 3 or 4 |
