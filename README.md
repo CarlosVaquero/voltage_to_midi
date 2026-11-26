@@ -18,7 +18,7 @@ pedal ──► ADC ──► pedal2midi ──┬─► virtual MIDI port "peda
 | ADC | **Built in** (7 ch, 12-bit) | None, add an ADS1115 (I²C) or MCP3008 (SPI) |
 | Pd | Fine (`apt install puredata-core`) | Fine |
 | SuperCollider | OK for moderate patches. Run `scsynth`/`sclang` headless (Bela is built on a BBB) | Comfortable, with headroom for heavy patches |
-| Audio out | **No analog audio**, needs a USB audio interface or an audio cape | Headphone jack (noisy). A USB interface or audio HAT is better |
+| Audio out | **No analog audio**, needs a USB audio interface or an audio cape such as [Bela](#with-the-bela-cape) | Headphone jack (noisy). A USB interface or audio HAT is better |
 
 **Recommendation:** use the BBB if your patches are modest, since the pedal plugs straight into it.
 Use a Pi 4/5 if you want lots of SuperCollider voices, effects or GUIs.
@@ -141,6 +141,49 @@ on `/pedal`. Run pedal2midi with `--osc 127.0.0.1:57120`.
 **Pd:** open `examples/pedal.pd`, which has both a `[ctlin 11 1]` and an OSC receiver.
 - OSC (no routing needed): run pedal2midi with `--osc 127.0.0.1:9000`.
 - MIDI: start `pd -alsamidi`, then connect the ports: `aconnect -l`, then `aconnect pedal2midi 'Pure Data'`.
+
+## With the Bela cape
+
+[Bela](https://learn.bela.io) is a cape for the BeagleBone Black that adds low-latency stereo audio in and out,
+plus 8 analog inputs of its own. It runs its own SD card image with a browser IDE for Pd and SuperCollider projects.
+
+With Bela you don't need pedal2midi for patches on the board: **Pd or SuperCollider reads the pedal directly**
+from a Bela analog input, at audio rate and with lower latency than MIDI. pedal2midi reads the BeagleBone's
+own ADC through Linux IIO. That ADC is separate from Bela's analog inputs, and Bela's docs don't say
+whether it stays usable under the Bela image. Run `pedal2midi.py --list` there to find out.
+
+### Setup
+
+1. Flash the Bela image (download and instructions at [learn.bela.io](https://learn.bela.io)) to a microSD card,
+   seat the cape on the BBB, and boot from the card.
+2. Connect over mini-USB and open the IDE at `http://bela.local` (or `http://192.168.7.2` / `http://192.168.6.2`).
+   SSH is `ssh root@bela.local`.
+3. Wire the pedal, with the board unplugged:
+
+| TRS | Bela |
+|---|---|
+| Ring (supply) | 3.3 V: BeagleBone P9 pin 3 or 4 |
+| Sleeve (ground) | GND: P9 pin 1 or 2, or a GND pin on Bela's analog header |
+| Tip (wiper) | Bela **analog in 0** |
+
+Bela's analog inputs read **0–4.096 V** as 0–1 and tolerate 5 V. A pedal powered from 3.3 V therefore tops
+out around **0.81**, and the examples multiply by 1.241 to get back to 0–1. Check exact header positions on
+Bela's [pin diagram](https://learn.bela.io/pin-diagram). The EX-P polarity switch works as described above:
+if the value barely moves or covers half the travel, flip it.
+
+4. In the IDE, create a project and replace its main file with one of these:
+   - **Pd:** [examples/bela/_main.pd](examples/bela/_main.pd). Analog in 0 is `[adc~ 3]` (analog ins 0–7 are
+     `adc~` channels 3–10). The pedal sets the volume of a test tone and also sends CC 11 with `[ctlout]`.
+   - **SuperCollider:** [examples/bela/_main.scd](examples/bela/_main.scd). Uses `AnalogIn.ar(0)` to sweep a filter.
+     The server options at the top follow Bela's SuperCollider template. Compare them with the one in your IDE
+     if the server won't boot.
+
+### MIDI out from Bela
+
+`[ctlout]` in a Bela Pd project goes to the MIDI device on Bela's USB host port (`hw:1,0,0`) by default, such as a USB MIDI
+interface feeding your synths. To send to a computer over the mini-USB cable instead, Bela exposes a MIDI
+device there (`hw:0,0,0`). Select it with `bela_setMidi`, following the midi-send example in the IDE
+(Examples → Pure Data).
 
 ## Tests
 
