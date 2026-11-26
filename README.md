@@ -99,7 +99,7 @@ On a Raspberry Pi the steps are the same, with `pi@raspberrypi.local` (or the us
 
 ## Install
 
-On the board (`apt` needs internet; Ethernet is the easiest way to get it):
+On the board (`apt` needs internet; Ethernet is the easiest way to get it, see [No Ethernet?](#no-ethernet) otherwise):
 
 ```sh
 cd ~/voltage_to_midi
@@ -107,6 +107,27 @@ sudo apt update && sudo apt install -y python3-rtmidi   # or: pip install python
 python3 -m unittest test_pedal2midi                     # sanity check
 sudo mkdir -p /opt/pedal2midi && sudo cp pedal2midi.py /opt/pedal2midi/
 ```
+
+### No Ethernet?
+
+**With the Bela cape you probably don't need internet on the board.** The Bela image already includes Pd,
+SuperCollider and the browser IDE. The pedal is read inside your patch, so pedal2midi and `python-rtmidi`
+aren't needed. Copy the example files with the IDE or `scp` over the USB cable.
+
+For a plain BeagleBone, the alternatives in order of preference:
+
+1. **Share your computer's internet over the USB cable.** On a Mac: System Settings → General → Sharing →
+   Internet Sharing, sharing from Wi-Fi to the BeagleBone's USB network interface. Then point the board's
+   default route and DNS at the computer. This needs no extra hardware, but macOS changes that interface's
+   addresses when sharing is on, so the board's SSH address may change. The commands on the board also
+   depend on which BeagleBone image you have.
+2. **USB Wi-Fi dongle** in the BeagleBone's USB-A port. Choose a model known to work on the BeagleBone:
+   many cheap dongles need drivers the image doesn't include. There is only one USB-A port, so with a USB
+   audio or MIDI interface as well you'll need a powered USB hub.
+3. **Offline install.** For pedal2midi alone, download the ARM `python-rtmidi` wheel from
+   [piwheels.org](https://www.piwheels.org/project/python-rtmidi/) that matches the board's Python version
+   (`python3 --version`), copy it over with `scp`, and run `pip install <file>.whl`. Installing Pd or
+   SuperCollider this way is tedious because of their many dependencies.
 
 ## Use
 
@@ -144,7 +165,8 @@ on `/pedal`. Run pedal2midi with `--osc 127.0.0.1:57120`.
 
 ## With the Bela cape
 
-[Bela](https://learn.bela.io) is a cape for the BeagleBone Black that adds low-latency stereo audio in and out,
+The [Bela cape](https://shop.bela.io/collections/bela-and-bela-mini/products/bela-cape) seats on your own
+BeagleBone Black and adds low-latency stereo audio in and out,
 plus 8 analog inputs of its own. It runs its own SD card image with a browser IDE for Pd and SuperCollider projects.
 
 With Bela you don't need pedal2midi for patches on the board: **Pd or SuperCollider reads the pedal directly**
